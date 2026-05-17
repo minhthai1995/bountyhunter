@@ -1,0 +1,19 @@
+.env
+.env.*
+!.env.example
+.venv/
+__pycache__/
+*.pyc
+data/
+logs/
+*.db
+*.sqlite
+*.sqlite3
+.DS_Store
+config.toml
+
+# Not part of the BountyHunter OSS repo — separate commercial product / personal notes / sibling projects
+products/
+claudedocs/
+KIEMTIENBOUNTY/
+KiemTienMMO/

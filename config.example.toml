@@ -1,0 +1,37 @@
+[user]
+skills = ["python", "javascript", "typescript", "react", "fastapi", "sql"]
+min_payout_usd = 50
+max_payout_usd = 5000
+
+[filter]
+exclude_languages = ["rust", "solidity", "haskell"]
+exclude_keywords = ["audit", "smart contract", "solidity"]
+prefer_keywords = ["bug fix", "feature", "documentation", "test"]
+
+[scrapers.algora]
+# HTML scrape of algora.io/<org>/bounties — see scripts/algora_watcher.py for the standalone variant.
+enabled = true
+poll_interval_seconds = 300
+
+[scrapers.github]
+enabled = true
+poll_interval_seconds = 600
+search_queries = [
+    # canonical bounty labels
+    'label:bounty is:issue is:open',
+    'label:"💰 bounty" is:issue is:open',
+    'label:"💰 Bounty" is:issue is:open',
+    'label:"bounty 💰" is:issue is:open',
+    # platform-specific footprints
+    'algora.io in:body is:issue is:open',
+    'polar.sh in:body is:issue is:open',
+    'opencollective.com/bounty in:body is:issue is:open',
+    # amount-in-title patterns (catches bounties without standard labels)
+    '"[Bounty $" in:title is:issue is:open',
+    '"[BOUNTY $" in:title is:issue is:open',
+]
+
+[drafter]
+model = "claude-opus-4-7"
+max_drafts_per_run = 3
+draft_budget_usd = 2.0
